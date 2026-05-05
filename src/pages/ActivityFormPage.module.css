@@ -1,0 +1,366 @@
+/* ActivityFormPage.module.css */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1000px;
+  animation: fadeIn 0.3s ease;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.breadLink {
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.85rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pageTitle {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* grid de 2 colunas */
+.formGrid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.leftCol, .rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* cards de seção */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardTitle {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* área de upload */
+.uploadArea {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.uploadArea:hover { border-color: var(--primary); }
+
+.uploadAreaFilled { border-style: solid; border-color: var(--border); }
+
+.uploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.uploadIcon { font-size: 2.5rem; }
+
+.uploadText {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.uploadSub { font-size: 0.78rem; }
+
+/* imagem de preview */
+.previewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* mantém proporção sem cortar */
+  background: #111;
+}
+
+/* overlay de progresso de upload */
+.uploadOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.uploadProgress {
+  width: 80%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.uploadBar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.uploadPercent { color: white; font-size: 0.85rem; font-weight: 600; }
+
+.changeImgBtn {
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 0;
+  text-align: center;
+}
+
+/* campos */
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* dificuldade */
+.diffRow { display: flex; gap: 8px; }
+
+.diffBtn {
+  flex: 1;
+  padding: 8px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.diffBtn:hover    { border-color: var(--primary); color: var(--text); }
+.diffSelected     { border-color: var(--primary); background: rgba(108,99,255,0.15); color: var(--text); }
+
+/* toggle */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  position: relative;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.toggleOn { background: var(--primary); border-color: var(--primary); }
+
+.toggleThumb {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  top: 1px;
+  left: 1px;
+  transition: transform 0.2s ease;
+}
+
+.toggleOn .toggleThumb { transform: translateX(20px); }
+
+/* hint de opções */
+.optionsHint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: -8px;
+}
+
+/* lista de opções */
+.optionsList { display: flex; flex-direction: column; gap: 8px; }
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-input);
+  transition: var(--transition);
+}
+
+.optionCorrect {
+  border-color: rgba(74,222,128,0.4);
+  background: rgba(74,222,128,0.06);
+}
+
+.correctBtn {
+  background: transparent;
+  font-size: 1.1rem;
+  padding: 2px;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.correctBtn:hover { transform: scale(1.2); }
+
+.optionInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  font-size: 0.88rem;
+  min-width: 0;
+}
+
+.optionInput:focus { outline: none; }
+
+/* upload de imagem de opção */
+.optionImgWrap { flex-shrink: 0; }
+
+.optionImgBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.optionImgBtn:hover { border-color: var(--primary); }
+
+.optionImg {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+}
+
+.removeOptBtn {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.removeOptBtn:hover:not(:disabled) { color: var(--danger); }
+.removeOptBtn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.addOptionBtn {
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  transition: var(--transition);
+}
+
+.addOptionBtn:hover { background: rgba(108,99,255,0.1); }
+
+/* erro */
+.errorBox {
+  background: rgba(248,113,113,0.1);
+  border: 1px solid rgba(248,113,113,0.3);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+/* botões de ação */
+.formActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btnPrimary {
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  padding: 11px 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btnPrimary:hover:not(:disabled) { background: var(--primary-hover); }
+.btnPrimary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btnSecondary {
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.btnSecondary:hover { border-color: var(--text-muted); }
+
+/* responsivo */
+@media (max-width: 768px) {
+  .formGrid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,211 @@
+/* DashboardPage.module.css */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 900px;
+  animation: fadeIn 0.3s ease;
+}
+
+.pageHeader { display: flex; flex-direction: column; gap: 4px; }
+
+.pageTitle {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pageSub { font-size: 0.9rem; color: var(--text-muted); }
+
+/* grid de stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.statCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: var(--transition);
+}
+
+.statCardClickable {
+  cursor: pointer;
+}
+
+.statCardClickable:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.statValue {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* seções */
+.section { display: flex; flex-direction: column; gap: 14px; }
+
+.sectionTitle {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ações rápidas */
+.quickActions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.actionBtn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+  flex: 1;
+  min-width: 200px;
+}
+
+.actionBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.actionBtnPrimary {
+  background: rgba(108,99,255,0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.actionBtnPrimary:hover {
+  background: rgba(108,99,255,0.2);
+}
+
+.actionIcon { font-size: 1.1rem; }
+.actionLabel { flex: 1; text-align: left; }
+.actionArrow { color: var(--text-muted); }
+
+/* lista de categorias */
+.catList {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.catRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.catRow:last-child { border-bottom: none; }
+
+.catRow:hover { background: rgba(255,255,255,0.02); }
+
+.catColor {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.catIcon { font-size: 1.1rem; }
+
+.catName {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.badgeActive  { background: rgba(74,222,128,0.15); color: var(--success); }
+.badgeInactive { background: rgba(251,191,36,0.15); color: var(--warning); }
+
+.catCount {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.catGoBtn {
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.catGoBtn:hover { background: rgba(108,99,255,0.1); }
+
+/* estado vazio */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.empty p { font-size: 0.95rem; color: var(--text-muted); }
+
+.emptyBtn {
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.emptyBtn:hover { background: var(--primary-hover); }

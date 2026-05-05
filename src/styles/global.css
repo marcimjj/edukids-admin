@@ -1,0 +1,116 @@
+/* global.css — tema escuro moderno para o painel admin EduKids */
+
+:root {
+  /* paleta escura */
+  --bg:          #0F1117;   /* fundo principal quase preto */
+  --bg-card:     #1A1D27;   /* fundo de cards */
+  --bg-input:    #252836;   /* fundo de inputs */
+  --border:      #2E3147;   /* cor de bordas */
+  --border-focus:#6C63FF;   /* borda ao focar (roxo) */
+
+  /* cores de destaque */
+  --primary:     #6C63FF;   /* roxo primário */
+  --primary-hover:#5A52D5;
+  --success:     #4ADE80;   /* verde */
+  --warning:     #FBBF24;   /* amarelo */
+  --danger:      #F87171;   /* vermelho */
+  --info:        #60A5FA;   /* azul */
+
+  /* texto */
+  --text:        #E8E9F0;   /* texto principal */
+  --text-muted:  #6B7280;   /* texto secundário */
+  --text-label:  #9CA3AF;   /* labels de formulário */
+
+  /* fontes */
+  --font-title:  'Sora', sans-serif;
+  --font-body:   'Inter', sans-serif;
+
+  /* medidas */
+  --radius:      12px;
+  --radius-sm:   8px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+  --transition:  all 0.2s ease;
+
+  /* sidebar */
+  --sidebar-w:   240px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* scrollbar customizada */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* inputs e selects globais */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* botões base */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition);
+}
+
+/* utilitários de animação */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}

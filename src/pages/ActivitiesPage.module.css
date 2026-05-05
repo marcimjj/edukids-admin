@@ -1,0 +1,78 @@
+/* ActivitiesPage.module.css */
+
+.page { display: flex; flex-direction: column; gap: 20px; animation: fadeIn 0.3s ease; }
+
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); }
+
+.breadLink { background: transparent; color: var(--primary); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 2px; }
+
+.pageHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+.headerLeft { display: flex; align-items: center; gap: 14px; }
+
+.catChip { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+
+.pageTitle { font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; }
+.pageSub   { font-size: 0.85rem; color: var(--text-muted); }
+
+.btnPrimary { background: var(--primary); color: white; border-radius: var(--radius-sm); padding: 10px 20px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; transition: var(--transition); }
+.btnPrimary:hover { background: var(--primary-hover); }
+
+/* filtros */
+.filters { display: flex; gap: 8px; }
+
+.filterBtn { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 50px; padding: 6px 16px; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); transition: var(--transition); }
+.filterBtn:hover  { border-color: var(--primary); color: var(--primary); }
+.filterActive     { border-color: var(--primary); background: rgba(108,99,255,0.12); color: var(--primary); }
+
+/* lista de atividades */
+.actList { display: flex; flex-direction: column; gap: 10px; }
+
+.actCard { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; gap: 14px; padding: 12px 16px; transition: var(--transition); }
+.actCard:hover { border-color: rgba(108,99,255,0.3); }
+.actInactive { opacity: 0.55; }
+
+/* thumbnail */
+.actThumb { width: 80px; height: 64px; border-radius: var(--radius-sm); overflow: hidden; position: relative; flex-shrink: 0; background: var(--bg-input); }
+.actImg { width: 100%; height: 100%; object-fit: cover; }
+.actNoImg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+
+.actIndex { position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.6); color: white; font-size: 0.65rem; font-weight: 700; border-radius: 4px; padding: 1px 5px; }
+
+/* info */
+.actInfo { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+.actTitle { font-weight: 600; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.actInstruction { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.actMeta { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.metaChip { font-size: 0.7rem; padding: 2px 8px; background: var(--bg-input); border-radius: 20px; color: var(--text-muted); white-space: nowrap; }
+.chipActive   { color: var(--success); background: rgba(74,222,128,0.1); }
+.chipInactive { color: var(--warning); background: rgba(251,191,36,0.1); }
+
+/* ações */
+.actActions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.actBtn { background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 9px; font-size: 0.85rem; color: var(--text-muted); transition: var(--transition); }
+.actBtn:hover        { border-color: var(--primary); color: var(--primary); }
+.actBtnWarn:hover    { border-color: var(--warning); color: var(--warning); }
+.actBtnSuccess:hover { border-color: var(--success); color: var(--success); }
+.actBtnDanger:hover  { border-color: var(--danger); color: var(--danger); }
+
+/* overlays e modais reutilizados */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
+
+.confirmModal { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; max-width: 360px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: 2rem; }
+.confirmModal h3 { font-family: var(--font-title); font-size: 1.2rem; }
+.confirmModal p { font-size: 0.85rem; color: var(--text-muted); }
+.confirmActions { display: flex; gap: 10px; margin-top: 8px; width: 100%; justify-content: center; }
+
+.btnSecondary { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 20px; font-weight: 600; font-size: 0.9rem; transition: var(--transition); }
+.btnDanger    { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); border-radius: var(--radius-sm); padding: 10px 20px; font-weight: 600; font-size: 0.9rem; transition: var(--transition); }
+.btnDanger:hover { background: rgba(248,113,113,0.25); }
+
+.loadingRow { display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 40px 0; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: var(--text-muted); font-size: 2rem; text-align: center; }
+.empty p { font-size: 0.9rem; }
