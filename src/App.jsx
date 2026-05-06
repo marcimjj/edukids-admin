@@ -1,7 +1,7 @@
 // App.jsx — rotas do painel admin EduKids
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { AdminProvider, useAdmin } from './hooks/useAdmin';
+import { AdminProvider, useAdmin } from './hooks/useAdmin.jsx';
 
 // páginas
 import LoginPage      from './pages/LoginPage';
