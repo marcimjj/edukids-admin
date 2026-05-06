@@ -3,8 +3,7 @@ import axios from 'axios';
 
 // instância axios apontando para o backend Node.js
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
-  timeout: 15000, // 15s (uploads podem demorar mais)
+  baseURL: baseURL: baseURL: 'https://edukids-backend-production.up.railway.app/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
