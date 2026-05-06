@@ -3,7 +3,7 @@ import axios from 'axios';
 
 // instância axios apontando para o backend Node.js
 const api = axios.create({
-  baseURL: baseURL: baseURL: 'https://edukids-backend-production.up.railway.app/api',
+  baseURL: 'https://edukids-backend-production.up.railway.app/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
